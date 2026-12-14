@@ -126,7 +126,7 @@ test("preferred install uses the package policy root even when cwd is unrelated"
   });
 
   assert.equal(result.ok, true);
-  assert.equal(result.modelResolution.policyVersion, "2026-11-19");
+  assert.equal(result.modelResolution.policyVersion, "2026-12-15");
   assert.equal(result.modelResolution.selectionReason, "catalog_resolved");
   assert.equal(result.degraded, false);
   assert.equal(result.agents.find(({ name }) => name === "sentinel").resolvedModel, "gpt-6.2-sol");
@@ -205,7 +205,7 @@ test("policy-version refresh upgrades hash-matching managed files without force"
     "gpt-6-luna"
   ]));
   const currentState = await readState(setup);
-  assert.equal(currentState.policyVersion, "2026-11-19");
+  assert.equal(currentState.policyVersion, "2026-12-15");
 });
 
 test("policy-version refresh still preserves a user-edited managed file", async (t) => {

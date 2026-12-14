@@ -130,10 +130,10 @@ test("resolver selects every preferred GPT-6 tuple when fully available", () => 
   assert.deepEqual(Object.keys(result.agents), Object.keys(AGENTS));
 });
 
-test("resolver keeps every crew pin on the GPT-6 family when gpt-6.2-astra and gpt-6-astra are also available", () => {
+test("resolver keeps every crew pin on the GPT-6 family when gpt-6.3-astra and gpt-6-astra are also available", () => {
   const resolveCodexModelPolicy = requireExport("resolveCodexModelPolicy");
   const catalog = [
-    { id: "gpt-6.2-astra", reasoningEfforts: ["low", "medium", "high", "xhigh", "max", "ultra"], serviceTiers: ["priority", "fast"] },
+    { id: "gpt-6.3-astra", reasoningEfforts: ["low", "medium", "high", "xhigh", "max", "ultra"], serviceTiers: ["priority", "fast"] },
     { id: "gpt-6-astra", reasoningEfforts: ["low", "medium", "high", "xhigh", "max", "ultra"], serviceTiers: ["priority", "fast"] },
     ...fullCatalog()
   ];
@@ -149,10 +149,10 @@ test("resolver keeps every crew pin on the GPT-6 family when gpt-6.2-astra and g
   assert.equal(Object.values(result.profiles).every(({ reason }) => reason === "preferred_available"), true);
 });
 
-test("shipped model policy allows gpt-6.2-astra and gpt-6-astra without pinning any profile to them", async () => {
+test("shipped model policy allows gpt-6.3-astra and gpt-6-astra without pinning any profile to them", async () => {
   const policy = JSON.parse(await readFile(new URL("../model-policy.json", import.meta.url), "utf8"));
   const pinned = Object.values(policy.codex.profiles).flatMap(({ candidates }) => candidates.map(({ model }) => model));
-  for (const astra of ["gpt-6.2-astra", "gpt-6-astra"]) {
+  for (const astra of ["gpt-6.3-astra", "gpt-6-astra"]) {
     assert.equal(policy.codex.allowed.models.includes(astra), true);
     assert.equal(pinned.includes(astra), false);
   }

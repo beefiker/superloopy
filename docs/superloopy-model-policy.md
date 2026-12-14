@@ -8,7 +8,7 @@ Superloopy's bundled agent model fields are steering, not proof. They give the h
 
 Allowed models:
 
-- `gpt-6.2-astra`
+- `gpt-6.3-astra`
 - `gpt-6-astra`
 - `gpt-6.2-sol`
 - `gpt-6.1-sol`
@@ -34,7 +34,7 @@ Availability is resolved before an agent is launched. Any selection after the pr
 
 ## Orchestrator Model
 
-The orchestrator is the user's own host session, not a bundled agent. Superloopy never sets, pins, or resolves its model; the host uses whatever the user selected. `gpt-6.2-astra` and `gpt-6-astra` are allowed so the orchestrator may run on either when the user selected it, and `superloopy doctor` does not flag that selection as unsupported. The six crew lanes keep the profile pins above regardless of the orchestrator's model: an orchestrator on `gpt-6.2-astra` still dispatches `forge` and `sentinel` on `gpt-6.2-sol`, and `pathfinder` on `gpt-6-luna`. Crew guidance reports the orchestrator's model as `model_unverified` like any other lane unless the host attests it.
+The orchestrator is the user's own host session, not a bundled agent. Superloopy never sets, pins, or resolves its model; the host uses whatever the user selected. `gpt-6.3-astra` and `gpt-6-astra` are allowed so the orchestrator may run on either when the user selected it, and `superloopy doctor` does not flag that selection as unsupported. The six crew lanes keep the profile pins above regardless of the orchestrator's model: an orchestrator on `gpt-6.3-astra` still dispatches `forge` and `sentinel` on `gpt-6.2-sol`, and `pathfinder` on `gpt-6-luna`. Crew guidance reports the orchestrator's model as `model_unverified` like any other lane unless the host attests it.
 
 ## Upgrade And Diagnosis
 

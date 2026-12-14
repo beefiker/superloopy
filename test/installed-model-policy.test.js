@@ -240,7 +240,7 @@ test("ordinary installed doctor reports preferred metadata and makes zero catalo
     {
       ok: true,
       installed: true,
-      policyVersion: "2026-11-19",
+      policyVersion: "2026-12-15",
       targetDir: setup.targetDir,
       checkedAt: NOW.toISOString(),
       selectionStatus: "preferred",
